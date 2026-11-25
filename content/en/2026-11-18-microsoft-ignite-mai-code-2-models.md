@@ -67,8 +67,6 @@ Satya Nadella's <a href="https://blogs.microsoft.com/blog/2026/11/17/ignite-2026
 5. <strong>Voice-agent teams:</strong> if your app already speaks the OpenAI Realtime API, request the Foundry limited preview for MAI Realtime 1; Microsoft says preview usage is not billed.
 </div>
 
-For earlier MAI releases, see our coverage of <a href="/2026-09-07-microsoft-mai-transcribe-2-speech-model/">MAI-Transcribe-2</a> and <a href="/2026-07-28-microsoft-mai-cyber-perception-security-ai/">MAI Cyber</a>.
-
 ## Limitations
 
 This piece relies on five Microsoft AI posts, the Official Microsoft Blog, Microsoft Source, GitHub's changelog, The Verge and AI Times, all checked on November 18. We ran nothing ourselves. Dragon Copilot and Decision 1.1 are mentioned only briefly. Prices and availability can change.
