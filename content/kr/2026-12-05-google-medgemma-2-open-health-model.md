@@ -52,7 +52,7 @@ tags: ["구글", "메드젬마", "MedGemma 2", "젬마 4", "의료 AI", "오픈 
 
 ### 누가 이미 쓰고 있나
 
-구글은 1세대 메드젬마가 지금까지 1000만 회 넘게 내려받혔고 파생 모델이 1000개 넘게 나왔다고 밝혔다. 사례로는 탄자니아 비영리단체 자카란다 헬스(현지 언어 모자보건 서비스)와 인도 전인도의학연구소(AIIMS, 외래 분류·피부 질환 선별)를 들었다. <a href="https://www.newstap.co.kr/news/articleView.html?idxno=339021" target="_blank" rel="noopener">뉴스탭</a>은 AIIMS 사례가 평가 단계라고 전했다.
+구글은 1세대 메드젬마가 지금까지 1000만 회 넘게 다운로드됐고 파생 모델이 1000개 넘게 나왔다고 밝혔다. 사례로는 탄자니아 비영리단체 자카란다 헬스(현지 언어 모자보건 서비스)와 인도 전인도의학연구소(AIIMS, 외래 분류·피부 질환 선별)를 들었다. <a href="https://www.newstap.co.kr/news/articleView.html?idxno=339021" target="_blank" rel="noopener">뉴스탭</a>은 AIIMS 사례가 평가 단계라고 전했다.
 
 ## 미확인·전망 (사실과 구분)
 
