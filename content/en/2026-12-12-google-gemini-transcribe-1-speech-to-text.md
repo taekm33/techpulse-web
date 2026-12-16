@@ -63,7 +63,7 @@ These are vendor-selected benchmarks. Digital Trends' coverage attributes its pe
 
 ## Limits of this article
 
-Based on Google's December 10 blog post, two Gemini API model pages, the Gemini API pricing page, and coverage from Digital Trends and AI Times Korea, all checked on December 12. We did not call the models. Prices and limits can change; check the pricing page before budgeting.
+Based on Google's December 10 blog post, two Gemini API model pages, the Gemini API pricing page, and coverage from Digital Trends and The AI Newspaper (인공지능신문, Korean), all checked on December 12. We did not call the models. Prices and limits can change; check the pricing page before budgeting.
 
 <p><em>Last verified 2026-12-12.</em></p>
 
@@ -74,7 +74,7 @@ Based on Google's December 10 blog post, two Gemini API model pages, the Gemini 
 · <span class="src-role">[Primary]</span> <a href="https://aistudio.google.com/docs/models/gemini-transcribe-live-1" target="_blank" rel="noopener">Gemini API docs — gemini-transcribe-live-1</a><br/>
 · <span class="src-role">[Primary]</span> <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Gemini Developer API pricing</a><br/>
 · <span class="src-role">[Press/Analysis]</span> <a href="https://www.digitaltrends.com/home-theater/gooogles-new-transcription-ai-models-will-make-sure-gemini-hears-you-right-and-youtubes-captions-arent-a-mess/" target="_blank" rel="noopener">Digital Trends — Google's new transcription AI models (2026-12-10)</a><br/>
-· <span class="src-role">[Press/Analysis]</span> <a href="https://www.aitimes.kr/news/articleView.html?idxno=43153" target="_blank" rel="noopener">AI Times Korea — Google unveils two next-gen speech recognition models (2026-12-11, Korean)</a>
+· <span class="src-role">[Press/Analysis]</span> <a href="https://www.aitimes.kr/news/articleView.html?idxno=43153" target="_blank" rel="noopener">The AI Newspaper (인공지능신문) — Google unveils two next-gen speech recognition models (2026-12-11, Korean)</a>
 </div>
 
 <div class="article-keypoints">
