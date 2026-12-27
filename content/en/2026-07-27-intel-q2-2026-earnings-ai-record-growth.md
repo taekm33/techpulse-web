@@ -1,7 +1,7 @@
 ---
 title: "Intel Posts Fastest Growth in 15 Years — AI Demand Powers the Turnaround"
 summary: "Intel reported Q2 2026 revenue of $16.1 billion, up 25% year over year — its fastest quarterly growth since 2011. Data center and AI revenue jumped 59%, AI-linked businesses now make up roughly 70% of total revenue, and Intel raised its 2026 capital spending plan to more than $20 billion."
-category: "it-news"
+category: "hardware"
 date: "2026-07-27"
 readingTime: 5
 tags: ["Intel", "semiconductors", "AI chips", "earnings", "foundry"]

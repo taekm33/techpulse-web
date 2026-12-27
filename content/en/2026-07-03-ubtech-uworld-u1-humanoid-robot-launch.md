@@ -1,7 +1,7 @@
 ---
 title: "UBTECH Unveils UWORLD U1, the World's First Mass-Produced Humanoid Robot Series — Betting on Emotional AI"
 summary: "Chinese robotics maker UBTECH unveiled UWORLD U1 in Shenzhen on June 30, billed as the world's first full-size, mass-produced ultra-bionic humanoid robot series. Starting at 119,800 RMB, the three-model lineup already has over 13,000 orders and leans on an emotion-aware LLM and 88 degrees of freedom."
-category: "it-news"
+category: "hardware"
 date: "2026-07-03"
 readingTime: 6
 tags: ["UBTECH", "Humanoid Robot", "UWORLD U1", "Consumer Robotics", "Emotional AI"]

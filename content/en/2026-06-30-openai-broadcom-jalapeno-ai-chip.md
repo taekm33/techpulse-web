@@ -1,7 +1,7 @@
 ---
 title: "OpenAI Unveils 'Jalapeño,' Its First Custom AI Chip — Teaming With Broadcom to Challenge NVIDIA in Inference"
 summary: "OpenAI and Broadcom revealed Jalapeño, OpenAI's first custom-designed AI accelerator. Built from scratch for LLM inference and developed from design to tape-out in just nine months, it claims roughly 50% cost savings over typical AI GPUs — taking direct aim at NVIDIA's grip on the inference market."
-category: "it-news"
+category: "hardware"
 date: "2026-06-30"
 readingTime: 6
 tags: ["OpenAI", "Broadcom", "AI chips", "Jalapeño", "NVIDIA"]

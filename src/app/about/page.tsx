@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: canonicalUrl('/about/') },
   title: LOCALE === 'kr' ? 'TechPulse 소개' : 'About TechPulse',
   description: LOCALE === 'kr'
-    ? 'TechPulse는 AI·IT 기술의 주요 변화와 배경을 다루는 한국어/영어 테크 미디어입니다.'
-    : 'TechPulse is a bilingual publication covering AI and technology for builders and interested readers.',
+    ? 'TechPulse는 AI·IT·하드웨어의 주요 변화와 배경을 다루는 한국어/영어 테크 미디어입니다.'
+    : 'TechPulse is a bilingual publication covering AI, technology and hardware for builders and interested readers.',
 }
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} altPath="/about/" />
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '60px 24px 100px' }}>
 
@@ -53,8 +53,8 @@ export default function AboutPage() {
           paddingBottom: 32,
         }}>
           {isKr
-            ? 'TechPulse는 AI·IT 기술의 주요 변화와 배경을 다루는 테크 미디어입니다. 개발자, IT 종사자, 기술 관심자를 위해 AI/IT 뉴스, 도구 리뷰, 개발 트렌드를 한국어와 영어로 정리합니다.'
-            : 'TechPulse is a bilingual AI and technology publication for builders, developers, and interested readers. We cover AI/IT news, tools, and development trends with audience-specific Korean and English editions.'
+            ? 'TechPulse는 AI·IT·하드웨어의 주요 변화와 배경을 다루는 테크 미디어입니다. 개발자, IT 종사자, 기술 관심자를 위해 AI/IT 뉴스, 하드웨어, 도구 분석, 개발 트렌드를 한국어와 영어로 정리합니다.'
+            : 'TechPulse is a bilingual AI and technology publication for builders, developers, and interested readers. We cover AI/IT news, hardware, tools, and development trends with audience-specific Korean and English editions.'
           }
         </p>
 
@@ -67,7 +67,7 @@ export default function AboutPage() {
         }}>
           {[
             { v: '100+', k: isKr ? '아티클' : 'Articles', d: isKr ? '발행됨' : 'Published' },
-            { v: '6', k: isKr ? '카테고리' : 'Categories', d: isKr ? 'AI·IT 커버' : 'AI & IT covered' },
+            { v: '7', k: isKr ? '카테고리' : 'Categories', d: isKr ? 'AI·IT·하드웨어' : 'AI, IT & hardware' },
             { v: '2', k: isKr ? '언어' : 'Languages', d: 'KR + EN' },
           ].map(({ v, k, d }) => (
             <div key={k} style={{
@@ -121,7 +121,8 @@ export default function AboutPage() {
             {[
               { cat: 'AI News', desc: isKr ? '새 모델 출시, 기업 발표, 연구 성과' : 'Model releases, company announcements, research' },
               { cat: 'IT News', desc: isKr ? '빅테크 동향, 제품 출시, 정책' : 'Big tech trends, product launches, policy' },
-              { cat: 'Tool Review', desc: isKr ? 'AI 도구 실사용 후기, 비교 분석' : 'Hands-on AI tool reviews and comparisons' },
+              { cat: 'Hardware', desc: isKr ? '스마트폰, PC, 부품, 반도체, 로봇' : 'Phones, PCs, components, chips, robots' },
+              { cat: 'Tools & Apps', desc: isKr ? '공개 자료 기반 기능·요금 비교' : 'Feature and pricing comparisons from public sources' },
               { cat: 'Dev Trend', desc: isKr ? '오픈소스, 프레임워크, 개발 동향' : 'Open source, frameworks, dev ecosystem' },
               { cat: 'Startup', desc: isKr ? '펀딩, 유망 스타트업, 인수합병' : 'Funding, emerging startups, M&A' },
               { cat: 'Hot Issue', desc: isKr ? '커뮤니티 논란, 바이럴 콘텐츠' : 'Viral stories, community debates' },

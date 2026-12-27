@@ -1,7 +1,7 @@
 ---
 title: "OpenAI's First Device Is a Screenless Smart Speaker — Jony Ive Design, $300s, 2027"
 summary: "According to Bloomberg's Mark Gurman (Aug 6), OpenAI's first consumer device co-created with Jony Ive is a screenless, hockey-puck-sized smart speaker. It reportedly packs a camera, sensors, ambient lighting and even moving parts to make interactions feel less robotic, priced around $300–$400 and slated for 2027."
-category: "it-news"
+category: "hardware"
 date: "2026-08-08"
 readingTime: 6
 tags: ["OpenAI", "Jony Ive", "AI device", "smart speaker", "ChatGPT"]

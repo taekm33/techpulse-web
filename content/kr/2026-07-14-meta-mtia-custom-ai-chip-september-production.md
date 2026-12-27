@@ -1,7 +1,7 @@
 ---
 title: "메타 자체 AI칩 MTIA, 9월 양산 돌입 — '엔비디아 청구서' 줄이기 본격화"
 summary: "로이터가 내부 메모를 인용해 보도한 바에 따르면, 메타가 최신 MTIA(Meta Training and Inference Accelerator) AI 칩을 오는 9월부터 양산하기 시작한다. 설계는 브로드컴, 제조는 대만 TSMC가 맡고 메모리는 삼성, 스토리지는 샌디스크, 광통신은 스미토모전기가 공급한다. 엔비디아·AMD GPU 의존도를 낮춰 천문학적 컴퓨트 비용을 절감하려는 빅테크 자체 실리콘 경쟁의 최신 국면이다."
-category: "it-news"
+category: "hardware"
 date: "2026-07-14"
 readingTime: 6
 tags: ["메타", "MTIA", "AI칩", "브로드컴", "TSMC", "반도체", "엔비디아"]

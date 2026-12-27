@@ -1,7 +1,7 @@
 ---
 title: "Alibaba Open-Sources SAIL at WAIC, Challenging Nvidia's CUDA Dominance"
 summary: "Alibaba's chip unit T-Head unveiled SAIL as open source at the 2026 World AI Conference in Shanghai, aiming to let developers migrate off Nvidia's proprietary CUDA ecosystem in under seven days."
-category: "it-news"
+category: "hardware"
 date: "2026-07-18"
 readingTime: 5
 tags: ["Alibaba", "T-Head", "CUDA", "Nvidia", "AI chip", "open-source", "WAIC"]

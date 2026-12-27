@@ -1,15 +1,19 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { otherLocaleUrl } from '../lib/seo'
 
 interface HeaderProps {
   locale: 'kr' | 'en'
+  /** Path of this page on the other-language site; null when it exists in one language only. */
+  altPath?: string | null
 }
 
 const NAV_KR = [
   { href: '/', label: '/home' },
   { href: '/category/ai-news', label: '/ai-뉴스' },
   { href: '/category/it-news', label: '/it-뉴스' },
+  { href: '/category/hardware', label: '/하드웨어' },
   { href: '/category/tool-review', label: '/도구' },
   { href: '/category/dev-trend', label: '/개발' },
   { href: '/category/startup', label: '/스타트업' },
@@ -19,6 +23,7 @@ const NAV_EN = [
   { href: '/', label: '/home' },
   { href: '/category/ai-news', label: '/ai-news' },
   { href: '/category/it-news', label: '/it-news' },
+  { href: '/category/hardware', label: '/hardware' },
   { href: '/category/tool-review', label: '/tools' },
   { href: '/category/dev-trend', label: '/dev' },
   { href: '/category/startup', label: '/startup' },
@@ -30,7 +35,7 @@ function kstTime() {
   return kst.toISOString().slice(11, 19) + ' KST'
 }
 
-export default function Header({ locale }: HeaderProps) {
+export default function Header({ locale, altPath = '/' }: HeaderProps) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [time, setTime] = useState('')
@@ -58,9 +63,14 @@ export default function Header({ locale }: HeaderProps) {
   }
 
   const nav = locale === 'kr' ? NAV_KR : NAV_EN
-  const altUrl = locale === 'kr' ? 'https://technologypulse.app' : 'https://techpulse.co.kr'
-  const altLabel = locale === 'kr' ? 'EN' : 'KR'
   const isKr = locale === 'kr'
+  const languages = [
+    { code: 'ko', full: '한국어', short: '한', current: isKr },
+    { code: 'en', full: 'English', short: 'EN', current: !isKr },
+  ]
+  const altTitle = altPath === null
+    ? (isKr ? '이 글은 영어판이 없어 영문 홈으로 이동합니다' : 'No Korean edition of this article; opens the Korean home page')
+    : (isKr ? '이 페이지를 영어로 보기' : 'View this page in Korean')
 
   return (
     <>
@@ -104,7 +114,21 @@ export default function Header({ locale }: HeaderProps) {
             >☀</button>
           </div>
 
-          <a href={altUrl} className="tp-lang">{altLabel}</a>
+          <nav className="tp-langs" aria-label={isKr ? '언어 선택' : 'Language'}>
+            {languages.map(l => {
+              const label = (
+                <>
+                  <span className="tp-langs__full">{l.full}</span>
+                  <span className="tp-langs__short" aria-hidden="true">{l.short}</span>
+                </>
+              )
+              return l.current ? (
+                <span key={l.code} className="tp-langs__item is-on" lang={l.code} aria-current="true" aria-label={l.full}>{label}</span>
+              ) : (
+                <a key={l.code} className="tp-langs__item" href={otherLocaleUrl(altPath ?? '/')} hrefLang={l.code} lang={l.code} title={altTitle} aria-label={l.full}>{label}</a>
+              )
+            })}
+          </nav>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

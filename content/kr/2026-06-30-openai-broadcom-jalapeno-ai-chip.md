@@ -1,7 +1,7 @@
 ---
 title: "오픈AI, 첫 자체 AI 칩 '할라피뇨' 공개 — 브로드컴과 손잡고 엔비디아 추론 아성에 도전"
 summary: "오픈AI가 브로드컴과 공동 개발한 첫 자체 AI 가속기 'Jalapeño(할라피뇨)'를 공개했다. LLM 추론에 특화된 이 칩은 설계부터 테이프아웃까지 9개월 만에 완성됐으며, 일반 AI GPU 대비 약 50%의 비용 절감을 내세워 엔비디아가 장악한 추론 시장을 정조준한다."
-category: "it-news"
+category: "hardware"
 date: "2026-06-30"
 readingTime: 6
 tags: ["오픈AI", "브로드컴", "AI반도체", "Jalapeño", "엔비디아"]

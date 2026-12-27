@@ -1,7 +1,7 @@
 ---
 title: "Meta's Custom AI Chip MTIA Enters Production in September — Trimming the 'Nvidia Bill'"
 summary: "According to Reuters, citing an internal memo, Meta is on track to begin mass-producing the latest version of its MTIA (Meta Training and Inference Accelerator) AI chip in September. Broadcom handles the design, Taiwan's TSMC manufactures, with memory from Samsung, storage from SanDisk, and fiber optics from Sumitomo Electric. It's the latest chapter in Big Tech's custom-silicon race to cut its dependence on Nvidia and AMD GPUs."
-category: "it-news"
+category: "hardware"
 date: "2026-07-14"
 readingTime: 6
 tags: ["Meta", "MTIA", "AI chip", "Broadcom", "TSMC", "semiconductors", "Nvidia"]

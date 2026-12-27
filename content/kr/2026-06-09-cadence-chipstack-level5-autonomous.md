@@ -1,7 +1,7 @@
 ---
 title: "Cadence ChipStack AI, 레벨5 자율화 달성 — 반도체 검증 5주가 하루로"
 summary: "Cadence가 Computex 2026에서 ChipStack AI Super Agent를 레벨5 자율화로 격상했다. NVIDIA Nemotron 모델과 OpenShell 런타임을 결합해 RTL 검증 사이클을 40배 이상 단축, 5주 검증 루프를 하루 미만으로 압축한다."
-category: "it-news"
+category: "hardware"
 date: "2026-06-09"
 readingTime: 5
 tags: ["Cadence", "ChipStack", "EDA", "반도체 설계", "AI 자동화", "NVIDIA", "레벨5 자율화"]

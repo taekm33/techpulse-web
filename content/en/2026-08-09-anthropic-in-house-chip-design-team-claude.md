@@ -1,7 +1,7 @@
 ---
 title: "Anthropic Is Building Its Own AI Chip Team — Betting on Hardware-Model Co-Design for Claude"
 summary: "On August 5, Anthropic confirmed it is assembling an in-house silicon team to design custom AI chips for Claude. The goal is to co-design hardware and models to boost speed and cut per-token cost at scale, hiring semiconductor engineers for up to $485,000. It keeps a multi-chip approach across Nvidia, Google TPUs, AWS Trainium, and AMD."
-category: "ai-news"
+category: "hardware"
 date: "2026-08-09"
 readingTime: 6
 tags: ["Anthropic", "AI chips", "Claude", "semiconductors", "inference"]

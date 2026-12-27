@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Rubin 아키텍처 완전 분석: Blackwell 다음은 무엇인가"
 summary: "NVIDIA가 차세대 GPU 아키텍처 'Rubin'의 윤곽을 공개했다. Blackwell을 잇는 Rubin의 핵심 스펙, HBM4 메모리 채택, AI 연산 성능 향상 포인트를 심층 분석한다."
-category: "it-news"
+category: "hardware"
 date: "2026-05-22"
 tags: ["NVIDIA", "Rubin", "GPU", "AI칩", "HBM4", "데이터센터"]
 readingTime: 9

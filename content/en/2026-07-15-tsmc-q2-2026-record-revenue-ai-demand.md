@@ -1,7 +1,7 @@
 ---
 title: "TSMC Posts Record $39.6B Q2 Revenue — The Single Thermometer for the AI Boom"
 summary: "The world's largest foundry, TSMC, reported second-quarter 2026 revenue of roughly $39.6 billion (NT$1.27 trillion), up 36% year over year and an all-time record, which it attributed to 'extremely robust' AI chip demand. As the sole manufacturer advanced enough to fabricate Nvidia accelerators and Apple silicon at scale, TSMC's revenue is the closest thing the industry has to a single thermometer. A preview ahead of the full earnings report on July 16."
-category: "ai-news"
+category: "hardware"
 date: "2026-07-15"
 readingTime: 6
 tags: ["TSMC", "semiconductors", "AI chips", "Nvidia", "foundry", "earnings", "CoWoS"]

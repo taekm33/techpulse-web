@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 DOMAINS={'kr':'https://techpulse.co.kr','en':'https://technologypulse.app'}
-STATIC=['/','/about/','/contact/','/privacy-policy/','/terms/','/category/ai-news/','/category/it-news/','/category/tool-review/','/category/dev-trend/','/category/startup/','/category/hot-issue/']
+STATIC=['/','/about/','/contact/','/privacy-policy/','/terms/','/category/ai-news/','/category/it-news/','/category/hardware/','/category/tool-review/','/category/dev-trend/','/category/startup/','/category/hot-issue/']
 
 def frontmatter(raw:str)->str:
  m=re.match(r'^---\s*\n(.*?)\n---',raw,re.S);return m.group(1) if m else ''

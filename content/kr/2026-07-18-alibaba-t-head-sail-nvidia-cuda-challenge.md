@@ -1,7 +1,7 @@
 ---
 title: "알리바바, AI 칩 소프트웨어 스택 SAIL 오픈소스 공개 — 엔비디아 CUDA 독점에 도전장"
 summary: "알리바바 반도체 부문 T-Head가 WAIC 2026에서 SAIL을 오픈소스로 공개했다. 개발자가 7일 이내에 기존 AI 프레임워크에 통합할 수 있다고 밝히며 엔비디아의 CUDA 생태계에 정면 도전했다."
-category: "it-news"
+category: "hardware"
 date: "2026-07-18"
 readingTime: 5
 tags: ["알리바바", "T-Head", "CUDA", "엔비디아", "AI칩", "오픈소스", "WAIC"]

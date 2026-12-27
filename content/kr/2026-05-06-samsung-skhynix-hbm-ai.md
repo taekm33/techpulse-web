@@ -1,7 +1,7 @@
 ---
 title: "삼성·SK하이닉스 HBM이 AI 혁명을 이끄는 방법"
 summary: "NVIDIA GPU에 탑재되는 고대역폭 메모리(HBM)가 AI 혁명의 숨겨진 핵심 부품으로 떠올랐습니다. SK하이닉스는 NVIDIA H100/H200/Blackwell용 HBM을 사실상 독점 공급하며 AI 수혜 최대 수혜주로 부상했고, 삼성전자는 HBM3E 검증 지연이라는 위기를 넘어 HBM4 경쟁에 사활을 걸고 있습니다. 한국 반도체 기업들이 어떻게 글로벌 AI 인프라의 핵심 고리를 쥐게 됐는지 심층 분석합니다."
-category: "it-news"
+category: "hardware"
 date: "2026-05-06"
 tags: ["HBM", "삼성전자", "SK하이닉스", "AI반도체", "한국반도체"]
 featured: false

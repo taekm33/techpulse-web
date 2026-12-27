@@ -19,7 +19,7 @@ export default function TermsPage() {
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} altPath="/terms/" />
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '60px 24px 100px' }}>
         <div style={{

@@ -6,7 +6,7 @@
 These rules override volume and simultaneous KR/EN publishing goals.
 
 1. Treat KR and EN as independent editorial products. The same event may be covered, but sentence-level translation or mirrored structure is prohibited. KR must add Korea-specific availability, pricing, regulation, platform, or community context; EN must add global/regional context.
-2. Target one new KR article per day (EN edition of the same topic when it can stand on its own). The target never overrides rules 3-8: if no topic passes verification, publish nothing that day and report why. Never backfill missed days. Maximum per commit/deploy: 2 KR and 2 EN articles.
+2. Target one new article per day in both KR and EN with the same slug (the header language switch pairs pages by slug), balanced across AI, IT and hardware. The target never overrides rules 3-8: if no topic passes verification, publish nothing that day and report why. Never backfill missed days. Maximum per commit/deploy: 2 KR and 2 EN articles.
 3. Every article must contain at least two visible source URLs: one primary/official source and one corroborating or contextual source. Put links near the claims they support. Never invent URLs, quotes, dates, prices, specifications, releases, tests, reviews, community reaction, preorders, or performance.
 4. Do not use `tested`, `reviewed`, `verified`, `exclusive`, or hands-on language without dated first-party evidence preserved in the repository. An official-link check is not hands-on testing.
 5. Do not publish internal production wording such as AdSense readiness/approval, SEO filler, publishing run/workflow, content batch, final gate, generated-image QA, prompts, or AI-generation notes.

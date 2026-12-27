@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek Is Building Its Own AI Inference Chip to Cut Reliance on Nvidia and Huawei"
 summary: "The Chinese AI startup DeepSeek has quietly begun designing a proprietary AI inference chip, aiming to reduce its dependence on Nvidia and Huawei processors amid tightening US export controls."
-category: "ai-news"
+category: "hardware"
 date: "2026-07-16"
 readingTime: 5
 tags: ["DeepSeek", "AI chip", "semiconductor", "Nvidia", "inference"]

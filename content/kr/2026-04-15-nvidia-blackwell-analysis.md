@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Blackwell GPU 완전 분석 — AI 시대 반도체 혁명"
 summary: "NVIDIA Blackwell 아키텍처는 전작 Hopper(H100) 대비 AI 학습 성능을 최대 4배, 추론 성능을 최대 30배 끌어올리며 AI 인프라의 판도를 바꾸고 있다. B200, GB200 NVL72 슈퍼칩의 구체적 스펙부터 클라우드 도입 현황, AMD와의 경쟁 구도까지 총망라한다."
-category: "it-news"
+category: "hardware"
 date: "2026-04-15"
 tags: ["NVIDIA", "Blackwell", "GPU", "AI반도체", "B200", "GB200"]
 featured: false

@@ -1,7 +1,7 @@
 ---
 title: "AMD Buys Taalas, the Startup That Etches AI Models Straight Into Silicon"
 summary: "AMD said on August 6 it will acquire Canadian startup Taalas, which hardwires a trained model's weights directly into the chip. The 'model-in-silicon' approach trades flexibility for extreme inference speed: a demo chip ran Llama 3.1 8B at more than 16,000 tokens per second per user. As inference demand overtakes training, it is the first time a major GPU vendor has bought this technology."
-category: "ai-news"
+category: "hardware"
 date: "2026-08-10"
 readingTime: 6
 tags: ["AMD", "Taalas", "AI chips", "inference", "semiconductors"]

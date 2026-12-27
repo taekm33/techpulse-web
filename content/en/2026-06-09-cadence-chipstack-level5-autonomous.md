@@ -1,7 +1,7 @@
 ---
 title: "Cadence ChipStack Reaches Level-5 Autonomy — AI Compresses 5-Week Chip Verification to Under a Day"
 summary: "Cadence unveiled the industry's first fully autonomous AI chip design engineer at Computex 2026, extending ChipStack AI Super Agent to Level-5 autonomy. Powered by NVIDIA Nemotron models and secured by OpenShell runtime, it delivers 40x faster RTL validation cycles."
-category: "it-news"
+category: "hardware"
 date: "2026-06-09"
 readingTime: 5
 tags: ["Cadence", "ChipStack", "EDA", "Chip Design", "AI Automation", "NVIDIA", "Level-5 Autonomy"]

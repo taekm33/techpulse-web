@@ -1,7 +1,7 @@
 ---
 title: "Amazon's Trainium Hits $20B Run Rate — And Could Soon Challenge Nvidia Outside AWS"
 summary: "AWS's custom AI silicon business crossed a $20 billion annualized revenue run rate in Q1 2026, Trainium3 is nearly sold out, and Amazon is in early talks to sell chips directly to third-party data centers for the first time in a decade."
-category: "it-news"
+category: "hardware"
 date: "2026-07-14"
 readingTime: 5
 tags: ["Amazon", "Trainium", "AI chips", "AWS", "Nvidia"]

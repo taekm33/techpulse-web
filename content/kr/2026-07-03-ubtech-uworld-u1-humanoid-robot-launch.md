@@ -1,7 +1,7 @@
 ---
 title: "UBTECH, 세계 최초 양산형 휴머노이드 로봇 'UWORLD U1' 공개…감성 AI로 '동반자' 시장 정조준"
 summary: "중국 로보틱스 기업 UBTECH가 6월 30일 선전에서 세계 최초 양산형 풀사이즈 휴머노이드 로봇 시리즈 'UWORLD U1'을 공개했다. 88자유도, 감성 인식 LLM, 20ms 이내 립싱크 지연을 내세우며 1억1980위안부터 시작하는 가격에 이미 1만 3천 대 이상의 주문을 확보했다."
-category: "it-news"
+category: "hardware"
 date: "2026-07-03"
 readingTime: 6
 tags: ["UBTECH", "휴머노이드 로봇", "UWORLD U1", "소비자 로보틱스", "감성 AI"]

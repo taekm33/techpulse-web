@@ -19,7 +19,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} altPath="/contact/" />
 
       <div style={{ maxWidth: 700, margin: '0 auto', padding: '60px 24px 100px' }}>
 

@@ -1,7 +1,7 @@
 ---
 title: "아마존 트레이늄, 연매출 200억 달러 돌파…엔비디아 독주 시대 흔든다"
 summary: "AWS 커스텀 AI 칩 사업이 2026년 1분기 연간 매출 200억 달러를 돌파한 가운데, 트레이늄3 공급이 사실상 소진되고 아마존이 외부 데이터센터 직판까지 검토에 나서며 AI 칩 시장 판도가 요동치고 있다."
-category: "it-news"
+category: "hardware"
 date: "2026-07-14"
 readingTime: 5
 tags: ["Amazon", "Trainium", "AI칩", "AWS", "Nvidia"]

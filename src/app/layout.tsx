@@ -8,12 +8,12 @@ const isKr = LOCALE === 'kr'
 
 export const metadata: Metadata = {
   title: {
-    default: isKr ? 'TechPulse — AI & IT 뉴스' : 'TechPulse — AI & Tech News',
+    default: isKr ? 'TechPulse — AI·IT·하드웨어 뉴스' : 'TechPulse — AI, Tech & Hardware News',
     template: '%s | TechPulse',
   },
   description: isKr
-    ? 'AI·IT 기술의 주요 변화와 배경을 한국어로 정리합니다.'
-    : 'AI and technology reporting with context for builders and interested readers.',
+    ? 'AI, IT 서비스, 하드웨어의 주요 변화와 배경을 한국어로 정리합니다.'
+    : 'AI, technology and hardware reporting with context for builders and interested readers.',
   metadataBase: new URL(BASE_URL),
   openGraph: {
     siteName: 'TechPulse',

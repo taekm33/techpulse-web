@@ -75,6 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const catLabel = cat ? (locale === 'kr' ? cat.kr : cat.en) : article.category
   const dateStr = formatDate(article.date, locale)
   const isKr = locale === 'kr'
+  const hasOther = Boolean(getArticle(isKr ? 'en' : 'kr', slug))
   const readLabel = isKr ? `${article.readingTime}분 읽기` : `${article.readingTime} min read`
 
   const related = getArticles(locale)
@@ -83,7 +84,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} altPath={hasOther ? `/${slug}/` : null} />
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 260px', gap: 56 }}>

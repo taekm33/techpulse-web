@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Blackwell: Why Every AI Company Is Racing to Get GB200s"
 summary: "A technical deep dive into NVIDIA's Blackwell GPU architecture — GB200, B100, and B200 specifications, performance vs. H100, supply constraints, customer orders, AMD competition, and what developers need to know about accessing Blackwell compute."
-category: "it-news"
+category: "hardware"
 date: "2026-05-04"
 tags: ["nvidia", "blackwell", "gpu", "h100", "ai-infrastructure", "datacenter"]
 readingTime: 13

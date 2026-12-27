@@ -19,8 +19,8 @@ export default function Footer({ locale }: FooterProps) {
               <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 6 }}>TechPulse</div>
               <p className="tp-footer__desc">
                 {isKr
-                  ? 'AI·IT 기술 트렌드를 빠르고 정확하게 전달합니다.'
-                  : 'Fast, accurate AI & tech news for builders and thinkers.'
+                  ? 'AI·IT·하드웨어 소식을 정확하게 전달합니다.'
+                  : 'Accurate AI, tech and hardware news for builders and thinkers.'
                 }
               </p>
             </div>
@@ -32,7 +32,8 @@ export default function Footer({ locale }: FooterProps) {
             <ul className="tp-footer__ul">
               <li><Link href="/category/ai-news">{isKr ? 'AI 뉴스' : 'AI News'}</Link></li>
               <li><Link href="/category/it-news">{isKr ? 'IT 뉴스' : 'IT News'}</Link></li>
-              <li><Link href="/category/tool-review">{isKr ? 'AI 도구 리뷰' : 'Tool Reviews'}</Link></li>
+              <li><Link href="/category/hardware">{isKr ? '하드웨어' : 'Hardware'}</Link></li>
+              <li><Link href="/category/tool-review">{isKr ? '도구·앱' : 'Tools & Apps'}</Link></li>
               <li><Link href="/category/dev-trend">{isKr ? '개발 트렌드' : 'Dev Trends'}</Link></li>
               <li><Link href="/category/startup">{isKr ? '스타트업' : 'Startup'}</Link></li>
               <li><Link href="/category/hot-issue">{isKr ? '핫이슈' : 'Hot Issues'}</Link></li>

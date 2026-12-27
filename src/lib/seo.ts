@@ -16,6 +16,12 @@ export const OG_IMAGE = {
 
 const SITE: Record<'kr' | 'en', string> = { kr: 'https://techpulse.co.kr', en: 'https://technologypulse.app' }
 
+/** Same page on the other-language site; the caller passes the home path when there is no counterpart. */
+export function otherLocaleUrl(pathname = '/'): string {
+  const path = pathname === '/' ? '/' : `/${pathname.replace(/^\/|\/$/g, '')}/`
+  return `${SITE[LOCALE === 'kr' ? 'en' : 'kr']}${path}`
+}
+
 /** hreflang map for a page that exists (non-draft) in the given locales. */
 export function languageAlternates(pathname: string, locales: Array<'kr' | 'en'>): Record<string, string> {
   const path = pathname === '/' ? '/' : `/${pathname.replace(/^\/|\/$/g, '')}/`

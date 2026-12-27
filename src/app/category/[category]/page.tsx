@@ -32,7 +32,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} altPath={`/category/${category}/`} />
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
         {/* Category header */}

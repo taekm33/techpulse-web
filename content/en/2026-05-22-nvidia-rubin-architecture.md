@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Rubin: Inside the GPU Architecture That Comes After Blackwell"
 summary: "NVIDIA's Rubin architecture is the successor to Blackwell, promising massive leaps in AI training and inference performance. Here's what we know about the specs, timeline, and implications for the AI industry."
-category: "it-news"
+category: "hardware"
 date: "2026-05-22"
 readingTime: 9
 tags: ["NVIDIA", "Rubin", "GPU", "AIHardware", "Blackwell"]
