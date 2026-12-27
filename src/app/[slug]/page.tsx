@@ -2,6 +2,9 @@ import { getArticle, getArticles, CATEGORIES } from '../../lib/articles'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import ArticleCard from '../../components/ArticleCard'
+import AdSlot from '../../components/AdSlot'
+import { AD_SLOTS, splitForAds } from '../../lib/ads'
+import { Fragment } from 'react'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkHtml from 'remark-html'
@@ -66,6 +69,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound()
 
   const html = await renderMarkdown(article.content)
+  const ads = AD_SLOTS[locale]
+  const bodyParts = ads.inArticle ? splitForAds(html) : [html]
   const cat = CATEGORIES[article.category]
   const catLabel = cat ? (locale === 'kr' ? cat.kr : cat.en) : article.category
   const dateStr = formatDate(article.date, locale)
@@ -144,10 +149,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
 
             {/* Body */}
-            <div
-              className="article-body"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
+            {bodyParts.map((part, i) => (
+              <Fragment key={i}>
+                <div className="article-body" dangerouslySetInnerHTML={{ __html: part }} />
+                {i < bodyParts.length - 1 && (
+                  <AdSlot slot={ads.inArticle} locale={locale} format="in-article" />
+                )}
+              </Fragment>
+            ))}
 
             {/* Tags */}
             {article.tags.length > 0 && (
@@ -164,6 +173,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 ))}
               </div>
             )}
+
+            <AdSlot slot={ads.articleEnd} locale={locale} format="display" />
           </article>
 
           {/* Sidebar */}
@@ -197,7 +208,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <style>{`
         @media (max-width: 900px) {
           main > div, div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-          aside { display: none; }
+          aside:not(.tp-ad) { display: none; }
         }
       `}</style>
     </>

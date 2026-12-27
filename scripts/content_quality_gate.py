@@ -10,13 +10,19 @@ BANNED=re.compile(r"adsense\s*(?:readiness|approval)|seo\s*filler|publishing\s*(
 HANDS_ON=re.compile(r"\b(?:hands?[- ]on|we (?:tested|reviewed|verified)|(?<!non-)(?<!non)exclusive)\b|직접\s*(?:테스트|검증|사용|플레이)|단독\s*(?:보도|입수)",re.I)
 ARTICLE_PATTERNS=(re.compile(r"^website/gamepeak/content/(kr|en)/articles/.+\.mdx$"),re.compile(r"^content/(kr|en)/.+\.md$"))
 def run(*args:str)->str:return subprocess.check_output(args,text=True,encoding='utf-8',errors='replace',stderr=subprocess.DEVNULL).strip()  # utf-8: Windows default cp949 made baseline_public() fail and miscount edits as new
+VERIFIED={'kr':re.compile(r'최종\s*확인일\s*:?\s*(\d{4}-\d{2}-\d{2})'),'en':re.compile(r'Last\s+(?:verified|checked)\s*:?\s*(\d{4}-\d{2}-\d{2})',re.I)}
+PRIMARY=re.compile(r'\[(?:공식·1차|Primary)\]');ROLE=re.compile(r'class="src-role"')
+DUP_DAYS=60;DUP_RATIO=0.5;DUP_SHARED=3  # near-identical slugs within the window are the same story re-published
 def resolve_base(base):
  if base and set(base)!={'0'}:return base
+ try:return run('git','rev-parse','refs/tags/production^{commit}')  # same baseline as CI
+ except Exception:pass
  try:return run('git','rev-parse','HEAD~1')
  except Exception:return None
 def changed(base):
- cmd=['git','diff','--name-only','--diff-filter=AM']+([base,'HEAD'] if base else [])
- out=run(*cmd);return [Path(n) for n in out.splitlines() if any(p.match(n) for p in ARTICLE_PATTERNS)]
+ # compare with the working tree so the gate also sees articles that are not committed yet
+ out=run('git','diff','--name-only','--diff-filter=AM',*([base] if base else []))+'\n'+run('git','ls-files','--others','--exclude-standard','--','content')
+ out='\n'.join(sorted(set(filter(None,out.splitlines()))));return [Path(n) for n in out.splitlines() if any(p.match(n) for p in ARTICLE_PATTERNS)]
 def lang_of(p):return 'kr' if '/kr/' in '/'+p.as_posix() else 'en'
 def split_frontmatter(text):
  m=re.match(r"^---\s*\n(.*?)\n---\s*\n?",text,re.S);return (m.group(1),text[m.end():]) if m else ('',text)
@@ -29,6 +35,29 @@ def baseline_public(base,p):
 def visible(body):
  body=re.sub(r"```.*?```"," ",body,flags=re.S);body=re.sub(r":::youtube.*?:::"," ",body,flags=re.S);body=re.sub(r"<[^>]+>"," ",body);body=re.sub(r"!\[[^]]*\]\([^)]+\)"," ",body);body=re.sub(r"\[([^]]+)\]\([^)]+\)",r"\1",body);body=re.sub(r"https?://\S+"," ",body);return re.sub(r"[`*_#>|{}]"," ",body)
 def normalize(text):return ' '.join(WORD_RE.findall(visible(text).lower()))
+def slug_parts(stem):
+ m=re.match(r'(\d{4}-\d{2}-\d{2})-(.+)$',stem);return (dt.date.fromisoformat(m.group(1)),set(m.group(2).split('-'))) if m else None
+def near_duplicates(p):
+ me=slug_parts(p.stem);hits=[]
+ if not me:return hits
+ for q in p.parent.glob('*.md'):
+  other=slug_parts(q.stem)
+  if q.stem==p.stem or not other or abs((me[0]-other[0]).days)>DUP_DAYS:continue
+  shared=me[1]&other[1]
+  if len(shared)>=DUP_SHARED and len(shared)/len(me[1]|other[1])>=DUP_RATIO and not is_draft(split_frontmatter(q.read_text(encoding='utf-8-sig'))[0]):hits.append(q.stem)
+ return hits
+def new_article_errors(p,lang,body):
+ # compared with the slug date, not today, so a stalled deploy cannot turn this rule into a deadlock
+ out=[];me=slug_parts(p.stem);m=VERIFIED[lang].search(body)
+ if not m:out.append(f'{p}: new article has no last-verified date')
+ else:
+  try:
+   if me and abs((me[0]-dt.date.fromisoformat(m.group(1))).days)>2:out.append(f'{p}: last-verified date {m.group(1)} does not match the publication date')
+  except ValueError:out.append(f'{p}: invalid last-verified date')
+ if len(ROLE.findall(body))<2 or not PRIMARY.search(body):out.append(f'{p}: sources need role labels and at least one primary source')
+ dup=near_duplicates(p)
+ if dup:out.append(f'{p}: same story already published ({", ".join(dup)}); update that URL instead')
+ return out
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--base');ap.add_argument('--files',nargs='*');a=ap.parse_args();base=resolve_base(a.base);files=[Path(x) for x in a.files] if a.files else changed(base)
  errors=[];rows=[];public_changed={'kr':0,'en':0};newly_public={'kr':0,'en':0};drafted={'kr':0,'en':0};bodies={}
@@ -37,7 +66,8 @@ def main():
   raw=p.read_text(encoding='utf-8-sig');fm,body=split_frontmatter(raw);lang=lang_of(p)
   if is_draft(fm):drafted[lang]+=1;continue
   public_changed[lang]+=1
-  if not a.files and not baseline_public(base,p):newly_public[lang]+=1
+  if not baseline_public(base,p):
+   newly_public[lang]+=1;errors+=new_article_errors(p,lang,body)
   words=len(WORD_RE.findall(visible(body)));urls=sorted(set(URL_RE.findall(body)));date_m=re.search(r'^date:\s*["\']?(\d{4}-\d{2}-\d{2})',fm,re.M)
   if words<350:errors.append(f'{p}: reader-visible depth {words} < 350 words/tokens')
   if len(urls)<2:errors.append(f'{p}: source URLs {len(urls)} < 2 (require primary + corroborating/context source)')

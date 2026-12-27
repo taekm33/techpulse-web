@@ -447,6 +447,12 @@ a:hover .tp-arrow, button:hover .tp-arrow { transform: translateX(3px); }
   .tp-metric:nth-child(n+4) { border-top: 1px solid var(--line); }
 }
 
+/* ── 광고 (본문과 구분되는 라벨·여백, 레이아웃 밀림 방지) ── */
+.tp-ad { margin: 2.25rem 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 280px; }
+.tp-ad__label { display: block; margin-bottom: 8px; text-align: center; font-size: 11px; color: var(--ink3); }
+.tp-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.google-auto-placed { margin: 2rem 0; max-width: 100%; }
+
 /* 출처 역할 표기 (공식·1차 / 보도·해설) */
 .src-role {
   display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace;

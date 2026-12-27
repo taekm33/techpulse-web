@@ -33,7 +33,10 @@ export default function HomePage() {
   const locale = LOCALE
   const isKr = locale === 'kr'
   const articles = getArticles(locale)
-  const featured = articles.find(a => a.featured) || articles[0]
+  // a pinned article leads only while it is recent; otherwise the newest one does
+  const newest = Date.parse(articles[0]?.date || '')
+  const featured =
+    articles.find(a => a.featured && newest - Date.parse(a.date) <= 7 * 86400000) || articles[0]
   const trending = articles.filter(a => a.slug !== featured?.slug).slice(0, 6)
   const listArticles = articles.filter(a => a.slug !== featured?.slug).slice(0, 18)
 
