@@ -16,7 +16,7 @@ This piece is an analysis of Anthropic's announcement, developer documentation, 
 ## Who should care
 
 - **Free claude.ai users** get Sonnet 5.6 automatically.
-- **Pro, Max, Ultra, Team and seat-based Enterprise subscribers** get both models and up to double usage through the holidays. Most eligible users also have one banked usage-limit reset that expires <strong>December 24 at 11:59 p.m. PT</strong>.
+- **Pro, Max, Ultra, Team and seat-based Enterprise subscribers** get both models and up to double usage through the holidays. The one-time banked usage-limit reset offered at launch <strong>expired on December 24 at 11:59 p.m. PT</strong> (updated 2026-12-28).
 - **API developers** pay the same per-token rates, but several request settings that worked on older models now return HTTP 400. Swapping only the model string can break production calls.
 - **Teams building or researching foundation models** may see Opus 5.6 decline work on pretraining data, tokenizers, architectures, optimizers and scaling.
 
@@ -78,7 +78,7 @@ Flat pricing does not guarantee a flat bill. The guide says Sonnet 5.6 uses abou
 
 <div class="article-callout tip">
 <strong>What you can do now</strong><br/>
-1. <strong>Use or lose the banked reset</strong>: if you hit limits often, decide before December 24, 11:59 p.m. PT.<br/>
+1. <strong>Schedule heavy work inside the 2x window</strong>: the banked reset expired December 24, 11:59 p.m. PT (updated 2026-12-28). What remains is up to double usage until January 3 at 4 p.m. PT, so run limit-heavy jobs before then.<br/>
 2. <strong>Grep before you switch</strong>: search your codebase for thinking budgets, temperature/top_p/top_k, forced tool_choice and prefill. Fix them in staging before changing the model ID.<br/>
 3. <strong>Measure cost on real traffic</strong>: replay a sample of requests on the old and new model and compare token counts at low, medium and high effort.<br/>
 4. <strong>Model-research teams</strong>: log which model actually answered (the reroute shows a notice) and keep a separate path for pretraining work.<br/>
@@ -87,9 +87,9 @@ Flat pricing does not guarantee a flat bill. The guide says Sonnet 5.6 uses abou
 
 ## Limitations
 
-This article reflects public documents as of December 23. We did not run the models, so output quality, latency and false-positive rates are not assessed. The models overview page in the developer docs did not yet show 5.6 entries when checked. The migration guide is written for Sonnet 5.6; beyond always-on thinking, we did not confirm that every restriction applies identically to Opus 5.6.
+This article reflects public documents as of December 23; on December 28 we reopened the announcement and updated the expired banked-reset advice. We did not run the models, so output quality, latency and false-positive rates are not assessed. The models overview page in the developer docs did not yet show 5.6 entries when checked. The migration guide is written for Sonnet 5.6; beyond always-on thinking, we did not confirm that every restriction applies identically to Opus 5.6.
 
-<p><em>Last verified 2026-12-23.</em></p>
+<p><em>Last verified 2026-12-28.</em></p>
 
 <div class="article-callout info">
 <strong>Sources (primary vs. press/analysis)</strong><br/>
