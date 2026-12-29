@@ -1,108 +1,143 @@
 ---
-title: "페이퍼컷 NG/MF 인쇄 서버에 'AI 생성 다단계 공격' — 패치는 12월 29일 오전 8시(한국 시간), 그전까지 인터넷 차단 권고"
-summary: "인쇄 관리 소프트웨어 페이퍼컷(PaperCut)이 12월 24일 NG/MF 서버를 노린 AI 생성 다단계 공격이 진행 중이라고 공지했다. 수정판 26.0.8·25.0.15는 12월 29일 오전 8시(한국 시간)에 나온다. 그때까지 인터넷에 노출된 서버의 외부 접속을 막고 침해 흔적을 점검하라고 권고했다. 버전 24 이하는 수정판이 없다. 관리자가 지금 할 일과 아직 모르는 점을 공개 자료 분석으로 정리했다."
+title: "페이퍼컷 NG/MF 수정판 26.0.8·25.0.15 배포 — 공격에 엮인 취약점 CVE 7건 공개, 지금 업그레이드할 것"
+summary: "페이퍼컷(PaperCut)이 12월 29일 오전 8시(한국 시간) NG/MF 수정판 26.0.8과 25.0.15를 내고 보안 공지에 CVE 7건을 공개했다. 인터넷에 노출된 서버를 노린 공격은 최대 4개 취약점을 엮어 원격 코드 실행까지 갔다. 버전 24 이하는 수정판이 없어 26.0.8로 옮겨야 한다. 버전별 설치 대상, 업그레이드 전 확인할 점, 새로 추가된 침해 흔적을 공개 자료 분석으로 정리했다."
 category: "it-news"
 date: "2026-12-26"
-readingTime: 6
+readingTime: 7
 tags: ["페이퍼컷", "PaperCut", "제로데이", "보안 패치", "AI 보안", "인쇄 서버"]
 ---
 
 <div class="article-tldr">
-인쇄 관리 소프트웨어 회사 페이퍼컷이 <strong>12월 24일</strong> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">사전 공지</a>를 내고 "복잡한 AI 생성 다단계 공격"이 NG/MF 서버를 상대로 개발·사용되고 있다고 밝혔다. 수정판 <strong>26.0.8</strong>과 <strong>25.0.15</strong>는 <strong>12월 29일 오전 8시(한국 시간)</strong>에 배포된다. 그때까지는 인터넷에서 서버로 들어오는 접속을 막으라고 했다. 버전 24 이하에는 수정판이 나오지 않는다.
+<strong>업데이트 2026-12-29</strong>: 페이퍼컷이 <strong>12월 29일 오전 8시(한국 시간)</strong>에 NG/MF <strong>26.0.8</strong>과 <strong>25.0.15</strong>를 배포하고 <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">12월 29일 보안 공지</a>를 냈다. 공지 표에는 CVE 7건이 있고, 가장 높은 두 건은 CVSS 4.0 기준 9.2(치명)다. 인터넷에 노출된 서버를 노린 공격은 취약점을 최대 4개까지 엮어 원격 코드 실행에 이르렀다. 26.0.7·25.0.14를 이미 적용했어도 다시 올려야 하며, 24 이하는 26.0.8로 옮기는 것 말고는 방법이 없다.
 </div>
 
-이 글은 페이퍼컷 공지와 보안 매체 보도를 바탕으로 한 공개 자료 분석이다. 취약점을 재현하거나 서버를 점검하지 않았다.
+이 글은 페이퍼컷 공지와 보안 매체 보도를 바탕으로 한 공개 자료 분석이다. 취약점을 재현하거나 서버를 점검하지 않았다. 12월 26일에 쓴 사전 공지 기사를 수정판 배포에 맞춰 고쳤다.
 
 ## 누구에게 중요한가
 
-- **페이퍼컷 NG 또는 MF를 운영하는 IT 관리자**: 학교, 기업, 공공기관에서 복합기 출력·과금 관리를 맡는 서버가 대상이다.
-- **외부에서 인쇄 서버 관리 화면에 접속하도록 열어 둔 곳**: 방화벽 포트 포워딩이나 리버스 프록시로 열어 뒀다면 가장 위험하다.
-- **버전 24 이하를 쓰는 곳**: 수정판이 없어 26으로 올리는 작업부터 해야 한다.
-- **연말 휴무로 관리 인력이 줄어든 조직**: 페이퍼컷은 이번 공격이 인력이 적은 시기를 노렸을 가능성이 높다고 봤다.
+- **페이퍼컷 NG 또는 MF를 운영하는 IT 관리자**: 윈도·리눅스·macOS의 모든 NG/MF 버전이 대상이다. 학교, 기업, 공공기관의 복합기 출력·과금 서버가 여기에 든다.
+- **외부에서 관리 화면에 접속하도록 열어 둔 곳**: 페이퍼컷이 확인한 공격은 인터넷에서 닿는 서버를 노렸다.
+- **12월 10일 수정판(26.0.7·25.0.14)을 막 적용한 곳**: 이번에 다시 업그레이드해야 한다.
+- **버전 24 이하를 쓰는 곳**: 수정판이 없어 26.0.8로 옮겨야 한다.
+- **릴리스 스테이션을 별도 PC에서 돌리는 곳**: 업그레이드 뒤 연결이 끊길 수 있다(아래 참고).
 
-## 확인된 사실 — 페이퍼컷 공지 기준
+## 확인된 사실 — 12월 29일 보안 공지 기준
 
 <div class="article-stats">
-<strong>공지 게시</strong> 2026년 12월 24일 오후 4시(호주 동부 AEDT) = 한국 시간 12월 24일 오후 2시<br/>
-<strong>수정판 배포</strong> 12월 29일 오전 10시 AEDT = 12월 28일 23:00 UTC = <strong>한국 시간 12월 29일 오전 8시</strong><br/>
+<strong>배포</strong> 2026년 12월 29일 오전 10시(호주 동부 AEDT) = 12월 28일 23:00 UTC = <strong>한국 시간 12월 29일 오전 8시</strong><br/>
 <strong>수정 버전</strong> NG/MF 26.0.8, 25.0.15<br/>
-<strong>부족한 버전</strong> 26.0.7, 25.0.14(12월 10일 보안 공지의 수정판)도 이번 문제를 다 고치지 못함<br/>
-<strong>수정판 없음</strong> 버전 24 이하(백포트가 기술적으로 불가능하다고 밝힘)<br/>
+<strong>공격 방식</strong> 취약점을 최대 4개 엮은 다단계 공격으로 애플리케이션 서버에서 원격 코드 실행<br/>
+<strong>공개된 CVE</strong> 7건(공지 표 기준), 최고 CVSS 4.0 점수 9.2<br/>
+<strong>수정판 없음</strong> 버전 24 이하<br/>
 <strong>영향 없음</strong> PaperCut Hive, PaperCut Pocket, Mobility Print, Print Deploy
 </div>
 
-페이퍼컷은 공지에서 "보안 정보 그룹과 앤트로픽 보안 연구소"로부터 비공개 브리핑을 받았다고 밝혔다. 공지에 따르면 앤트로픽 연구진이 문제 활동을 인지해 조사했고, 클로드의 도움을 받아 가능한 공격 경로를 찾아 재현한 뒤 조정된 취약점 공개 절차로 알렸다. 즉 클로드는 공격을 <strong>찾아낸 쪽</strong>에서 쓰였다고 공지에 적혀 있다. 공격자가 어떤 AI 도구를 썼는지는 밝히지 않았다.
+페이퍼컷은 이번 수정이 인터넷에 노출된 소수 서버에 대한 공격 분석, 앤트로픽 위협 대응팀(Anthropic Threats team)의 도움으로 찾은 취약점, 어택델타(Attack Delta)의 분석에서 나왔다고 밝혔다. 공지에 따르면 7건 중 2건(CVE-2026-160620, CVE-2026-160617)의 발견자는 "앤트로픽 위협 대응팀, 클로드 지원"으로 적혀 있다. 클로드는 취약점을 <strong>찾아낸 쪽</strong>에서 쓰였다. 또 페이퍼컷은 목록의 모든 취약점이 실제 공격에 쓰였는지는 확인하지 못했다고 했다.
 
-공지는 또 자동화된 봇이 수정판이 나온 뒤 <strong>24~48시간 안에</strong> 패치를 역분석해 공격에 쓰고 있다고 경고했다. 수정판이 나온 뒤에도 업데이트를 미루면 위험이 커진다는 뜻이다.
+### 버전별로 무엇을 설치하나
 
-### 지금 하라고 한 조치
+| 지금 버전 | 설치할 버전 | 메모 |
+|---|---|---|
+| 26.x (26.0.7 이하) | 26.0.8 | 12월 10일 공지를 따라 26.0.7을 깔았어도 필요 |
+| 25.x (25.0.14 이하) | 25.0.15 또는 26.0.8 | 리눅스·macOS 서버는 26.0.8 권장 |
+| 24.x 이하 | 26.0.8 | 24 이하용 수정판 없음, 업그레이드 요건 먼저 확인 |
 
-1. 서버가 인터넷에서 닿는지 확인한다. 방화벽 규칙, 포트 포워딩, 리버스 프록시를 모두 본다.
-2. 수정판을 적용할 때까지 인터넷에서 들어오는 접속을 막는다. 원격 접속이 필요한 직원은 VPN을 쓴다. 포트 번호를 바꾸거나 주소를 숨기는 것으로는 충분하지 않다고 했다.
-3. 침해 흔적을 점검한다.
-4. EDR, SIEM, IDS/IPS가 최신 상태이고 실제로 감시되는지 확인한다.
-5. 업그레이드할 점검 시간을 미리 잡는다.
+25.0.15에는 이번 취약점 수정이 모두 들어 있지만, 12월 10일 공지의 리눅스·macOS 프린트 프로바이더 수정은 빠져 있다. 그래서 리눅스나 macOS라면 26.0.8 이상을 설치하라고 페이퍼컷은 권했다.
 
-내부망에서만 접속되는 서버도 위험이 낮을 뿐 없지는 않다고 했다. 학생, 손님, 관리되지 않는 기기가 같은 네트워크에 있다면 우선순위를 높이라고 했다.
+### 공개된 취약점 7건
 
-### 점검할 침해 흔적
+| CVE | 내용(공지 요약) | CVSS 4.0 |
+|---|---|---|
+| CVE-2026-160619 | MF 장치 연동의 자바 역직렬화로 원격 코드 실행 | 9.2 치명 |
+| CVE-2026-160620 | 사용자 이름의 유니코드 정규화를 이용한 관리자 권한 상승 | 9.2 치명 |
+| CVE-2026-160621 | 22.1.1 이전에서 올라온 서버의 카드 번호 변환 스크립트 제한 미흡 | 7.5 높음 |
+| CVE-2026-160616 | 외부 API 권한 검사 누락으로 일반 사용자가 설정 변경 | 7.1 높음 |
+| CVE-2026-160617 | 외부 API로 민감한 설정값 노출 | 7.1 높음 |
+| CVE-2026-150054 | 릴리스 스테이션의 예측 가능한 토큰 생성 | 6.3 보통 |
+| CVE-2026-160618 | 스캔 저장 폴더 검증 미흡으로 임의 폴더에 파일 쓰기 | 5.9 보통 |
 
-- 모르는 관리자·사용자 계정, 또는 만들어졌다가 삭제된 계정
-- 예상하지 못한 관리자 권한 변경, 스캔 작업, 사이트 서버, 설정 변경
-- <code>[설치 경로]/server/lib-ext/</code> 안의 모르는 플러그인 파일
-- 없어졌거나 잘렸거나 수정된 server.log
-- 설명되지 않는 서비스 재시작
-- 애플리케이션 서버에서 낯선 주소로 나가는 연결
+점수는 페이퍼컷이 매긴 값이다. 공지는 일부 취약점 스캐너가 이보다 먼저 임시 점수를 냈다고 밝혔다. 페이퍼컷의 <a href="https://www.papercut.com/kb/Main/security-vulnerability-log/" target="_blank" rel="noopener">보안 취약점 기록</a> 페이지에는 12월 29일 항목으로 6개 번호만 있고 CVE-2026-160621이 빠져 있다. 공지 본문 표를 기준으로 7건으로 적었다. CVE-2026-160621은 공지에서 "수정(Update to)"이 아니라 "완화(Mitigated in)"로 표시돼 있다.
+
+## 업그레이드 전에 확인할 것
+
+1. **백업과 침해 여부부터**: 최신 백업이 있는지 확인한다. 침해가 의심되면 서버를 바꾸기 전에 사고 대응 절차부터 밟는다.
+2. **업그레이드 체크리스트 확인**: 이번 보안 변경 일부는 기능 동작을 바꾼다. 특히 <strong>별도 PC에서 도는 릴리스 스테이션</strong>은 12월 10일 공지의 릴리스 스테이션 강화 단계를 마치지 않았다면 업그레이드 뒤 연결되지 않는다.
+3. **함께 올리기**: 애플리케이션 서버와 모든 사이트 서버를 같이 올리고, 보조 프린트 서버도 업데이트한다. 모든 설치는 같은 릴리스 계열로 맞춘다.
+4. **버전 확인**: 관리 화면 About 페이지에서 새 버전 번호를 확인한다. 설치 파일을 받거나 About > Version info > Check for updates를 쓰면 된다.
+5. **인터넷 재연결은 마지막에**: 업그레이드, 버전 확인, 침해 흔적 점검을 마친 뒤에만 다시 연다. 페이퍼컷은 서버를 인터넷에 두지 않기를 권한다.
+
+### 바로 올릴 수 없다면
+
+- 리버스 프록시를 포함해 인터넷에서 들어오는 접속을 계속 막는다.
+- 내부 접속도 신뢰할 수 있는 사용자와 기기로 줄인다. 관리 화면의 Options > Advanced > Security와 Options > General > Hold/Release Queues > Allowed release station IP addresses에서 IP 제한을 점검한다.
+- 엔드포인트·네트워크 보안 도구를 최신으로 두고, 경보를 누군가 실제로 지켜보게 한다.
+
+## 점검할 침해 흔적 (12월 29일 공지에서 추가된 항목 포함)
+
+이미 업그레이드한 서버도 모두 점검하라고 했다. 업데이트를 설치한다고 이미 일어난 침해가 사라지지는 않는다.
+
+- 모르는 계정, 관리자 이름을 흉내 낸 계정, 만들었다가 금방 지운 계정, 예상하지 못한 관리자 권한 변경
+- 팀이 추가하지 않은 스캔 작업, 사이트 서버, 설정 변경
+- <code>[설치 경로]/server/lib-ext/</code> 안의 모르는 플러그인(대부분의 설치에서 이 폴더에는 *.jar 파일이 없다), 없어졌거나 잘렸거나 바뀐 server.log
+- 설명되지 않는 서비스 재시작, 애플리케이션 서버 관련 보안 경보
+- <strong>새로 추가</strong>: 애플리케이션 서버에서 <code>89.124.117.240</code> 등 낯선 주소로 나가는 연결
+- <strong>새로 추가</strong>: 로그 속 <code>created a new scan action: "Scan to Archive"</code>, <code>server "pcsite" (pcsite.local)</code>, <code>New internal user account created via card self-registration</code> 메시지
+
+침해가 의심되면 현재 백업을 확보하고, 애플리케이션 서버를 완전히 지우고 다시 구축한 뒤, 의심 행동이 나타나기 전의 깨끗한 백업으로 복원하라고 페이퍼컷은 권했다.
 
 ## 보도로 확인된 맥락
 
-<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">블리핑컴퓨터</a>와 <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">더해커뉴스</a>는 같은 날 공지 내용을 전했다. 두 매체 모두 이번 공격에 대한 CVE 번호와 피해 서버 수는 공개되지 않았다고 썼다. 더해커뉴스는 지난 8~9월 그레이노이즈가 보고한 별개 캠페인(최소 440개 서버, 48개국)과 이번 공격이 연결됐는지는 불분명하다고 전했다.
+<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">블리핑컴퓨터</a>와 <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">더해커뉴스</a>는 12월 24일 사전 공지 내용을 전했다. 더해커뉴스는 지난 8~9월 그레이노이즈가 보고한 별개 캠페인(최소 440개 서버, 48개국)과 이번 공격이 연결됐는지는 불분명하다고 썼다. 12월 29일 배포 이후의 독립 보도는 이 글을 고친 시점에 확인하지 못했다.
+
+페이퍼컷은 사전 공지 뒤 배포를 미룬 것이 아니라, 연말이라 고객이 준비할 시간을 주려고 시각을 미리 알렸다고 설명했다. 공격자가 공개된 수정판을 빠르게 분석해 공격 코드를 만들 수 있고, AI가 이 과정을 앞당기고 있다는 점을 이유로 들었다.
 
 ## 한국 이용자 조건
 
-- **시간대**: 수정판은 한국 시간 <strong>12월 29일(화) 오전 8시</strong>에 나온다. 출근 직후 바로 적용할 수 있도록 28일까지 백업과 점검 계획을 끝내 두는 편이 낫다.
-- **국내 기관 경보**: 이 글을 쓰는 시점에 한국인터넷진흥원(KISA) 보호나라에서 이번 건 관련 공지를 찾지 못했다. 국내 경보 여부는 <strong>미확인</strong>이다.
-- **국내 피해·사용 규모**: 국내에서 페이퍼컷을 쓰는 기관 수나 피해 사례는 공개 자료에 없어 <strong>미확인</strong>이다.
-- **한국어 지원·국내 협력사 대응**: 국내 리셀러나 유지보수 업체의 별도 안내는 확인하지 못했다. 유지보수 계약이 있다면 해당 업체에 직접 문의해야 한다.
+- **시간대**: 수정판은 한국 시간 12월 29일(화) 오전 8시에 나왔다. 사전 공지는 수정판이 나온 뒤 24~48시간 안에 패치를 역분석한 공격이 나올 수 있다고 경고했으므로 30일 업무 시작 전까지 적용하는 것을 목표로 잡는 편이 낫다.
+- **라이선스 만료·협력사 연락 불가**: 공지는 이런 경우 페이퍼컷 지원팀에 바로 연락하라고 했다. 국내 리셀러나 유지보수 업체의 별도 안내는 확인하지 못했다.
+- **국내 기관 경보**: 12월 29일 검색에서 한국인터넷진흥원(KISA) 보호나라의 이번 건 공지는 찾지 못했다. 국내 경보 여부는 <strong>미확인</strong>이다.
+- **국내 사용·피해 규모**: 공개 자료에 없어 <strong>미확인</strong>이다.
+- **취약점 스캐너 경보**: 스캐너는 버전 번호로 판단하므로 경보가 떴다고 침해된 것은 아니라고 공지는 설명했다. 26.0.8 또는 25.0.15로 올리면 사라진다.
 
 ## 미확인·전망 (사실과 구분)
 
-- 취약점의 CVE 번호와 기술 세부: 페이퍼컷은 수정판과 함께 보안 공지로 공개하겠다고 했다
-- 실제로 뚫린 서버 수와 공격 시작 시점: 공개되지 않았다
+- 실제로 뚫린 서버 수: 페이퍼컷은 "소수의 공격"이라고만 밝혔다
 - 공격자가 쓴 AI 도구의 종류: 공지에 없다
-- 8~9월 캠페인과의 관계: 페이퍼컷은 같은 집단인지 모른다고 했다
-- 배포 일정 변경 가능성: 현재 공지 기준이며 바뀌면 공지가 갱신될 것이다
+- 8~9월 캠페인과의 관계: 공지에 없다
+- 미국 CISA의 악용 취약점 목록(KEV) 등재 여부: 확인하지 못했다
+- 추가 공격 물결: 페이퍼컷은 수정판이 공개된 만큼 후속 공격을 지켜보고 있다고 했다
 
 <div class="article-callout tip">
 <strong>지금 할 수 있는 선택</strong><br/>
-1. <strong>오늘 노출 여부부터</strong>: 외부망에서 서버 관리 포트(기본 9191·9192)에 접속되는지 확인하고, 되면 방화벽에서 막는다. 기본 포트가 아닐 수 있으니 실제 설정을 본다.<br/>
-2. <strong>침해 흔적 점검</strong>: 위 목록대로 관리자 계정, lib-ext 폴더, server.log를 확인한다. 이상이 있으면 서버를 격리하고 보안 업체나 KISA(국번 없이 118)에 신고를 검토한다.<br/>
-3. <strong>버전 확인</strong>: 26.x·25.x는 29일 수정판을 바로 적용할 준비를 한다. 24 이하라면 지금 26으로 올리는 계획을 세운다.<br/>
-4. <strong>백업과 점검 시간 확보</strong>: 수정판이 나온 뒤 24~48시간 안에 공격 코드가 나올 수 있다는 경고를 감안해 29일 오전 중 적용을 목표로 잡는다.<br/>
-5. <strong>영향 없는 제품은 구분</strong>: Hive, Pocket, Mobility Print, Print Deploy만 쓴다면 이번 공지 대상이 아니다.
+1. <strong>버전 확인 후 바로 업그레이드</strong>: 26.x는 26.0.8, 25.x는 25.0.15(리눅스·macOS는 26.0.8), 24 이하는 26.0.8.<br/>
+2. <strong>릴리스 스테이션 먼저 점검</strong>: 별도 PC에서 돌린다면 12월 10일 공지의 강화 단계를 마쳤는지 확인한다.<br/>
+3. <strong>사이트 서버·보조 프린트 서버까지</strong>: 애플리케이션 서버만 올리고 끝내지 않는다.<br/>
+4. <strong>침해 흔적 다시 점검</strong>: 89.124.117.240 연결과 새 로그 메시지를 포함해 위 목록을 본다. 이상이 있으면 서버를 격리하고 보안 업체나 KISA(국번 없이 118)에 신고를 검토한다.<br/>
+5. <strong>인터넷 노출 다시 판단</strong>: 꼭 외부에 열어야 한다면 페이퍼컷의 애플리케이션 서버 보안 강화 지침과 웹 방화벽·신원 기반 프록시를 검토한다.
 </div>
 
 ## 한계
 
-이 글은 12월 26일에 확인한 페이퍼컷 공지와 보도를 따른다. 서버를 직접 점검하거나 공격을 재현하지 않았다. 관리 포트 9191·9192는 페이퍼컷의 일반적인 기본값이며 이번 공지에 적힌 내용은 아니다. 공지는 수정판 공개 전까지 갱신될 수 있으므로 적용 전에 원문을 다시 확인해야 한다.
+이 글은 12월 29일에 확인한 페이퍼컷 보안 공지·사전 공지·취약점 기록 페이지와 12월 24~26일 보도를 따른다. 서버를 직접 점검하거나 공격을 재현하지 않았다. 취약점 설명은 공지 표를 요약한 것이며 기술 세부는 원문을 봐야 한다. 공지는 이후 갱신될 수 있으므로 업그레이드 전에 원문을 다시 확인해야 한다.
 
-<p><em>최종 확인일 2026-12-26.</em></p>
+<p><em>최종 확인일 2026-12-29 (처음 발행 2026-12-26, 업데이트 2026-12-29).</em></p>
 
 <div class="article-callout info">
 <strong>출처 (공식·1차 자료 / 보도·해설 구분)</strong><br/>
+· <span class="src-role">[공식·1차]</span> <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">PaperCut — NG/MF Security Bulletin (29 Dec 2026)</a><br/>
 · <span class="src-role">[공식·1차]</span> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">PaperCut — Advance notice: NG/MF security update scheduled for Tuesday, 29 December 2026 (2026-12-24)</a><br/>
+· <span class="src-role">[공식·1차]</span> <a href="https://www.papercut.com/kb/Main/security-vulnerability-log/" target="_blank" rel="noopener">PaperCut — Security vulnerability log</a><br/>
 · <span class="src-role">[공식·1차]</span> <a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/" target="_blank" rel="noopener">PaperCut — NG/MF Security Bulletin (2026-12-10)</a><br/>
 · <span class="src-role">[보도·해설]</span> <a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer — PaperCut NG, MF servers targeted in AI-assisted zero-day attacks</a><br/>
-· <span class="src-role">[보도·해설]</span> <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws</a><br/>
-· <span class="src-role">[보도·해설]</span> <a href="https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch" target="_blank" rel="noopener">TNW — PaperCut says AI-built attacks are hitting print servers, with no fix yet</a>
+· <span class="src-role">[보도·해설]</span> <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws</a>
 </div>
 
 <div class="article-keypoints">
 <ul>
-<li>페이퍼컷이 NG/MF 서버를 노린 AI 생성 다단계 공격이 진행 중이라고 12월 24일 공지했다</li>
-<li>수정판 26.0.8·25.0.15는 한국 시간 12월 29일 오전 8시 배포, 26.0.7·25.0.14로는 부족하다</li>
-<li>그전까지 인터넷 접속 차단, 침해 흔적 점검, 감시 도구 확인이 권고 조치다</li>
-<li>버전 24 이하는 수정판이 없어 26으로 먼저 올려야 한다</li>
-<li>CVE 번호, 피해 규모, 국내 경보 여부는 아직 미확인이다</li>
+<li>페이퍼컷 NG/MF 26.0.8·25.0.15가 한국 시간 12월 29일 오전 8시에 나왔다</li>
+<li>공지 표의 CVE는 7건, 최고 점수는 CVSS 4.0 기준 9.2다</li>
+<li>26.0.7·25.0.14를 적용했어도 다시 올려야 하고, 24 이하는 26.0.8로 옮겨야 한다</li>
+<li>별도 PC의 릴리스 스테이션은 12월 10일 강화 단계를 마치지 않으면 연결이 끊긴다</li>
+<li>업그레이드한 서버도 89.124.117.240 연결 등 새 침해 흔적을 점검해야 한다</li>
 </ul>
 </div>
