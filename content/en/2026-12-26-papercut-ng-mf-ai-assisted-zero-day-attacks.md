@@ -8,7 +8,7 @@ tags: ["PaperCut", "zero-day", "security patch", "AI security", "print managemen
 ---
 
 <div class="article-tldr">
-<strong>Updated 2026-12-29</strong>: The fix is out. PaperCut shipped <strong>NG/MF 26.0.8 and 25.0.15</strong> at <strong>23:00 UTC on December 28</strong> (6 p.m. ET, 3 p.m. PT; 10 a.m. AEDT on December 29) along with a <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">December 29 security bulletin</a>. The bulletin lists seven CVEs; the top two score 9.2 (Critical) on CVSS 4.0. PaperCut says attackers chained up to four of them to run code on the Application Server. If you installed 26.0.7 or 25.0.14 earlier this month, you still need to upgrade again.
+<strong>Updated 2026-12-29</strong>: The fix is out. PaperCut shipped <strong>NG/MF 26.0.8 and 25.0.15</strong> at <strong>23:00 UTC on December 28</strong> (6 p.m. ET, 3 p.m. PT; 10 a.m. AEDT on December 29) along with a <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">December 29 security bulletin</a>. The bulletin lists seven CVEs; the top two score 9.2 (Critical) on CVSS 4.0. PaperCut says attackers chained up to four of them to run code on the Application Server. If you installed 26.0.7 or 25.0.14 earlier this month, you still need to upgrade again.<br/><br/><strong>Updated 2026-12-31</strong>: PaperCut revised the bulletin at 5:10 p.m. AEDT on December 30 (06:10 UTC) with a <strong>new indicator of compromise: devices you did not add</strong>, and asks admins to check for it even if they already reviewed their servers. As of that update, PaperCut had not confirmed a subsequent wave of attacks on unpatched servers and had no further release scheduled, though it says more security updates are likely.
 </div>
 
 This is an analysis of PaperCut's own pages and earlier security press coverage. We did not reproduce the flaws or inspect any servers. It was first written on December 26 around PaperCut's advance notice and has been rewritten for the release.
@@ -80,20 +80,23 @@ PaperCut asks customers to check every installation, including ones already upgr
 - Scan actions, Site Servers, or settings your team didn't add
 - Unexpected plug-ins in <code>[install dir]/server/lib-ext/</code> (most installs have no <code>*.jar</code> files there), or a missing, shortened, or altered <code>server.log</code>
 - Unexplained service restarts or security alerts involving the Application Server
+- <strong>Added December 30:</strong> devices you didn't add, with a random-looking name such as <code>device\devxtfuzd</code>, shown as "Development/Beta Generic Device." A device-limit-exceeded message may also appear; PaperCut calls that an early indicator that is still being verified
 - <strong>New:</strong> outbound connections to unfamiliar addresses, including <code>89.124.117.240</code>
 - <strong>New:</strong> log lines such as <code>created a new scan action: "Scan to Archive"</code>, <code>server "pcsite" (pcsite.local)</code>, and <code>New internal user account created via card self-registration</code>
 
 If you find signs of compromise, PaperCut recommends securing current backups, completely wiping and rebuilding the Application Server, and restoring a clean backup from before the suspicious activity.
 
+The December 30 revision also tempers the IP guidance. An Application Server rarely needs to open connections to unfamiliar internet addresses, so unexplained ones deserve a look, but PaperCut says not finding the listed address does not mean a server is clean. Behavioral signs such as unexpected accounts, settings, files and log entries carry more weight.
+
 ## Context from the press and PaperCut's FAQ
 
-<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a> covered the December 24 advance notice. The Hacker News recalled GreyNoise's September disclosure of a campaign that began on August 31 and compromised at least 440 NG/MF instances across 48 countries, adding that it is unclear whether the two campaigns are linked. We did not find independent coverage of the December 29 release at the time of this update.
+<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a> covered the December 24 advance notice. The Hacker News recalled GreyNoise's September disclosure of a campaign that began on August 31 and compromised at least 440 NG/MF instances across 48 countries, adding that it is unclear whether the two campaigns are linked. We still had not found independent coverage of the December 29 release when we checked again on December 31.
 
 PaperCut's FAQ pushes back on the idea that the patch was held: the company says it pre-announced a fixed release time so holiday-thinned teams could prepare, because attackers can quickly diff a public fix, and AI is shrinking that window. The earlier advance notice put the risk at 24 to 48 hours after release.
 
 ## For admins in the US, UK, Canada, and Australia
 
-- **Timing**: Counting from the release, the 24-to-48-hour window PaperCut warned about runs from 23:00 UTC on December 29 to 23:00 UTC on December 30. The 24-hour mark falls at 6 p.m. ET / 3 p.m. PT and 11 p.m. GMT on December 29, and 10 a.m. AEDT on December 30. Internet-facing servers should be done before then.
+- **Timing**: The 24-to-48-hour window PaperCut warned about, counted from the release, ran from 23:00 UTC on December 29 to 23:00 UTC on December 30 (6 p.m. ET / 3 p.m. PT on both days). It has passed. If a server is still unpatched, there is nothing left to wait for: upgrade now and keep it off the internet until you have.
 - **Government advisories**: At the time of this update we had not confirmed a CISA, NCSC, or Canadian Cyber Centre alert for this release, or whether CISA has added any of these CVEs to its Known Exploited Vulnerabilities catalog. Treat both as <strong>unconfirmed</strong>.
 - **Expired licenses or unreachable partners**: PaperCut says to contact its support team directly and keep public access blocked in the meantime.
 - **Vulnerability scanners**: A version-based flag means the server needs this update, not that it was breached, according to PaperCut. Upgrading clears it.
@@ -103,22 +106,23 @@ PaperCut's FAQ pushes back on the idea that the patch was held: the company says
 - How many servers were actually compromised; PaperCut says only "a small number" of attacks were reported
 - Which AI tools the attackers used; neither PaperCut page names them
 - Whether this links to the August–September campaign
-- Whether a second wave follows now that the fixes are public; PaperCut says it is watching
+- Whether a second wave follows: none confirmed as of 5:10 p.m. AEDT on December 30, and PaperCut says it is "not treating that as the end of it"
+- Further security releases: none scheduled, but PaperCut calls them likely; the status line at the top of the bulletin and its Updates table record each change
 
 <div class="article-callout tip">
 <strong>A practical order of work</strong><br/>
 1. <strong>Inventory versions and platforms</strong>, then map each server to 26.0.8 or 25.0.15 using the table above.<br/>
 2. <strong>Check Release Station hardening</strong> before upgrading if any stations run on separate machines.<br/>
 3. <strong>Upgrade internet-facing or previously exposed installs first</strong>, then everything else, including Site Servers and secondary print servers.<br/>
-4. <strong>Hunt for the new IoCs</strong>, including the <code>89.124.117.240</code> address and the new log strings, on every install.<br/>
+4. <strong>Hunt for the new IoCs</strong>, including the <code>89.124.117.240</code> address, the new log strings, and the unrecognized-device indicator added December 30, on every install.<br/>
 5. <strong>Re-decide internet exposure</strong>; if it must stay, follow PaperCut's hardening guide.
 </div>
 
 ## Limits of this analysis
 
-This piece reflects PaperCut's December 29 bulletin, its advance notice, and its vulnerability log as checked on December 29, plus press coverage from December 24–26. We did not audit any servers or test the exploit chain. CVE descriptions are condensed from the bulletin table; read the original for technical detail, and re-check it before patching because PaperCut may revise it.
+This piece reflects PaperCut's December 29 bulletin, its advance notice, and its vulnerability log as checked on December 29, the bulletin's December 30 revision as re-read on December 31, plus press coverage from December 24–26. We did not audit any servers or test the exploit chain. CVE descriptions are condensed from the bulletin table; read the original for technical detail, and re-check it before patching because PaperCut may revise it.
 
-<p><em>Last verified 2026-12-29 (first published 2026-12-26, updated 2026-12-29).</em></p>
+<p><em>Last verified 2026-12-31 (first published 2026-12-26, updated 2026-12-29 and 2026-12-31).</em></p>
 
 <div class="article-callout info">
 <strong>Sources (primary vs. press/analysis)</strong><br/>
@@ -136,6 +140,6 @@ This piece reflects PaperCut's December 29 bulletin, its advance notice, and its
 <li>The bulletin lists seven CVEs; two are rated 9.2 Critical on CVSS 4.0</li>
 <li>26.0.7 and 25.0.14 are not enough; 24.x and older must move to 26.0.8</li>
 <li>Off-box Release Stations break after upgrading unless the Dec 10 hardening is done</li>
-<li>Check every install, even patched ones, for the new IoCs including 89.124.117.240</li>
+<li>Check every install, even patched ones, for the new IoCs, including 89.124.117.240 and the unrecognized devices added on December 30</li>
 </ul>
 </div>
